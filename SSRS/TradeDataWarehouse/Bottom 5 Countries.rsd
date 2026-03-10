@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SharedDataSet xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/shareddatasetdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <DataSet Name="DataSet1">
+    <Query>
+      <DataSourceReference>TradeDataWareHouseModel</DataSourceReference>
+      <CommandText>SELECT dc.CountryName, SUM(ft.TradeValue) AS TotalTradeValue
+FROM FactTable ft
+JOIN DimCountry dc ON ft.CountryKey = dc.CountryKey
+GROUP BY dc.CountryName
+ORDER BY TotalTradeValue ASC
+OFFSET 0 ROWS FETCH NEXT 5 ROWS ONLY;
+</CommandText>
+    </Query>
+    <Fields>
+      <Field Name="CountryName">
+        <DataField>CountryName</DataField>
+        <rd:TypeName>System.String</rd:TypeName>
+      </Field>
+      <Field Name="TotalTradeValue">
+        <DataField>TotalTradeValue</DataField>
+        <rd:TypeName>System.Decimal</rd:TypeName>
+      </Field>
+    </Fields>
+  </DataSet>
+</SharedDataSet>

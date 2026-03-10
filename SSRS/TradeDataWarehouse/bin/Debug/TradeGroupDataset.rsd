@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SharedDataSet xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/shareddatasetdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <DataSet Name="DataSet1">
+    <Query>
+      <DataSourceReference>TradeDataWareHouseModel</DataSourceReference>
+      <CommandText>SELECT 
+    tg.TradeGroupName,
+    tg.TradeGroupCategory,
+    SUM(ft.TradeValue) AS TotalTradeValue
+FROM 
+    FactTable ft
+JOIN 
+    DimTradeGroup tg ON ft.TradeGroupKey = tg.TradeGroupKey
+GROUP BY 
+    tg.TradeGroupName, tg.TradeGroupCategory
+ORDER BY 
+    TotalTradeValue DESC;
+</CommandText>
+    </Query>
+    <Fields>
+      <Field Name="TradeGroupName">
+        <DataField>TradeGroupName</DataField>
+        <rd:TypeName>System.String</rd:TypeName>
+      </Field>
+      <Field Name="TradeGroupCategory">
+        <DataField>TradeGroupCategory</DataField>
+        <rd:TypeName>System.String</rd:TypeName>
+      </Field>
+      <Field Name="TotalTradeValue">
+        <DataField>TotalTradeValue</DataField>
+        <rd:TypeName>System.Decimal</rd:TypeName>
+      </Field>
+    </Fields>
+  </DataSet>
+</SharedDataSet>

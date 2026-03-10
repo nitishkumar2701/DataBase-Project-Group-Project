@@ -1,0 +1,6 @@
+Trade_Group_Id,Trade_Group_Name,Trade_Group_Description,Trade_Group_Category,IS_EU_Related_Group
+1,Intra EU 27,Trade within EU member states.,Internal EU Trade,1
+2,Extra EU 27,Trade between the EU and non-EU countries.,External EU Trade,1
+3,All Countries of World,Global trade without regional focus.,Global Trade,0
+4,North American Trade,Trade within North America.,Regional Trade,0
+5,Asia-Pacific Trade,Trade within the Asia-Pacific region.,Regional Trade,0

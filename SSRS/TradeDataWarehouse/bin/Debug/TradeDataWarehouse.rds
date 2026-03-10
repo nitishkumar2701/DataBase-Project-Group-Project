@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RptDataSource xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Name="TradeDataWarehouse">
+  <ConnectionProperties>
+    <Extension>SQL</Extension>
+    <ConnectString>Data Source=BHAVANS-BOOK-36\SQLEXPRESS;Initial Catalog=TradeDataWarehouse</ConnectString>
+  </ConnectionProperties>
+  <DataSourceID>9b3e75f7-65a6-41dc-b128-156b035acb08</DataSourceID>
+</RptDataSource>

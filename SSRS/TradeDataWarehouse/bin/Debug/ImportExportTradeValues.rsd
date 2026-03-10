@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SharedDataSet xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/shareddatasetdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <DataSet Name="DataSet1">
+    <Query>
+      <DataSourceReference>TradeDataWareHouseModel</DataSourceReference>
+      <CommandText>SELECT 
+    dt.CountryName,
+    dd.DateYear,
+    dd.DateMonth,
+    dtt.TradeTypeName,
+    ft.TradeValue
+FROM 
+    FactTable ft
+JOIN 
+    DimCountry dt ON ft.CountryKey = dt.CountryKey
+JOIN 
+    DimDate dd ON ft.DateKey = dd.DateKey
+JOIN 
+    DimTradeGroup dtg ON ft.TradeGroupKey = dtg.TradeGroupKey
+JOIN 
+    DimTradeType dtt ON ft.TradeTypeKey = dtt.TradeTypeKey
+WHERE 
+    dtt.TradeTypeName IN ('IMPORT', 'EXPORT');</CommandText>
+    </Query>
+    <Fields>
+      <Field Name="DateYear">
+        <DataField>DateYear</DataField>
+        <rd:TypeName>System.Int32</rd:TypeName>
+      </Field>
+      <Field Name="DateMonth">
+        <DataField>DateMonth</DataField>
+        <rd:TypeName>System.String</rd:TypeName>
+      </Field>
+      <Field Name="CountryName">
+        <DataField>CountryName</DataField>
+        <rd:TypeName>System.String</rd:TypeName>
+      </Field>
+      <Field Name="TradeTypeName">
+        <DataField>TradeTypeName</DataField>
+        <rd:TypeName>System.String</rd:TypeName>
+      </Field>
+      <Field Name="TradeValue">
+        <DataField>TradeValue</DataField>
+        <rd:TypeName>System.Decimal</rd:TypeName>
+      </Field>
+    </Fields>
+  </DataSet>
+</SharedDataSet>

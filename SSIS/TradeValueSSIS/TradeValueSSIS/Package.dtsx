@@ -1,0 +1,2864 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="8/3/2025 2:00:36 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-9HC1MU8H"
+  DTS:CreatorName="LAPTOP-9HC1MU8H\Pratibha Tiwari"
+  DTS:DTSID="{5A3F26A5-CFB0-4161-AAC5-981A4F058AA1}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.2"
+  DTS:LocaleID="16393"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="46"
+  DTS:VersionGUID="{3B0DA8DA-F9C7-4D32-A602-4289BC2562C9}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[BHAVANS-BOOK-36\SQLEXPRESS.TradeDataWarehouse]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{FD1457AB-B868-441C-AD96-8D3ED3964763}"
+      DTS:ObjectName="BHAVANS-BOOK-36\SQLEXPRESS.TradeDataWarehouse">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=BHAVANS-BOOK-36\SQLEXPRESS;Initial Catalog=TradeDataWarehouse;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Dim Country]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{AA8E56CD-EC85-45E0-85BD-D5292F6C0D94}"
+      DTS:ObjectName="Dim Country">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="16393"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="D:\Data Storage CA 2\Data Storage CA\CSV\DimCountry.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Country_ID"
+              DTS:DTSID="{5CA338E7-B03E-41F2-9EF4-191E752DC75D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Country_Name"
+              DTS:DTSID="{5A408BE2-7B72-4EFB-AB72-95EC3CCA43D1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Country_ISO_Code"
+              DTS:DTSID="{CAE01795-23A3-4988-890F-3D7E3972FF86}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Is_EU_Member"
+              DTS:DTSID="{4C9B8688-D2FD-4644-B7C1-B77EF51F5773}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Continent"
+              DTS:DTSID="{258ACF13-6982-4FD7-B331-C01CE23AADFA}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Dim Trade Group]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{04EB82FD-56CC-42F4-B19E-445A5FE946D0}"
+      DTS:ObjectName="Dim Trade Group">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="16393"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="D:\Data Storage CA 2\Data Storage CA\CSV\DimTradeGroup.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trade_Group_Id"
+              DTS:DTSID="{41D6BCB8-0899-4940-9B42-3E077A7D125B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trade_Group_Name"
+              DTS:DTSID="{D0CEB799-14F5-440B-82D2-BF9E333ACC22}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trade_Group_Description"
+              DTS:DTSID="{761198F6-9FE1-4487-B33D-720707C8CF6F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trade_Group_Category"
+              DTS:DTSID="{5C762CAE-25D5-4FC3-A65A-6E802ED38901}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="IS_EU_Related_Group"
+              DTS:DTSID="{0E704113-980C-4304-93BE-C49611A522FA}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Dim Trade Type]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{7570D577-2D5B-4BC5-A654-F536872052BD}"
+      DTS:ObjectName="Dim Trade Type">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="16393"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="D:\Data Storage CA 2\Data Storage CA\CSV\DimTradeType.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trade_Type_ID"
+              DTS:DTSID="{0CCFD784-1080-46A6-A7DE-85D722854F7F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trade_Type_Name"
+              DTS:DTSID="{CB42DF00-C4FB-4C3B-920F-2DB7FACFB89C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trade_Direction"
+              DTS:DTSID="{89446D7A-57C5-46A6-B9D2-A87051BAE134}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trade_Activity_Role"
+              DTS:DTSID="{042A542C-383C-461A-939E-F761B7A6A41A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Domestic_Inventory_Impact"
+              DTS:DTSID="{FAEC7588-B39C-476A-A56F-C8327FBC3E96}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DimDate]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{D1E334BE-1D41-406A-B6A5-3E1522159D07}"
+      DTS:ObjectName="DimDate">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="16393"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="D:\Data Storage CA 2\Data Storage CA\CSV\DimDate.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Date_ID"
+              DTS:DTSID="{D83337E7-566F-4801-A596-E269EC4089C7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Date_Month"
+              DTS:DTSID="{E7C8FD54-2B05-4F7A-AA37-1F1DFBD640BE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Date_Year"
+              DTS:DTSID="{BC246B5A-6479-4917-9F61-1E9A678E8B8A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Date_Quarter"
+              DTS:DTSID="{522F3644-93FC-404C-B1E7-0A84B24A39A6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="IS_Current_Year"
+              DTS:DTSID="{6E3E5457-EE06-4161-B3DB-1AF92F5170DD}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Fact Trade]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{F0DF6EDD-7370-4D59-BC37-84AC18F4FA8C}"
+      DTS:ObjectName="Fact Trade">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="16393"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="D:\Data Storage CA 2\Data Storage CA\CSV\FactTable.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Country_ID"
+              DTS:DTSID="{E874D555-5E52-4538-9D41-05BA0F0741BF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trade_Group_ID"
+              DTS:DTSID="{F4F44095-F530-434C-B526-D93DAB50C7A5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trade_Type_ID"
+              DTS:DTSID="{7270F4DA-0DAD-4F3E-A5DC-3A39722431D6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Date_ID"
+              DTS:DTSID="{AEB60C53-435D-4E96-86C6-96F7E2BA1385}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trade_Value"
+              DTS:DTSID="{33CDD49B-1812-4FC0-8F67-A6AFEEB4E423}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Dim Country Task"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{EF701A5F-8930-4ED9-8332-F92E459F0097}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Dim Country Task"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Dim Country Task\Dim Country"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="16393"
+              name="Dim Country"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim Country Task\Dim Country.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Dim Country]"
+                  connectionManagerRefId="Package.ConnectionManagers[Dim Country]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].Columns[Country_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].ExternalColumns[Country_ID]"
+                      length="50"
+                      lineageId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].Columns[Country_ID]"
+                      name="Country_ID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].Columns[Country_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].ExternalColumns[Country_Name]"
+                      length="50"
+                      lineageId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].Columns[Country_Name]"
+                      name="Country_Name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].Columns[Country_ISO_Code]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].ExternalColumns[Country_ISO_Code]"
+                      length="50"
+                      lineageId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].Columns[Country_ISO_Code]"
+                      name="Country_ISO_Code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].Columns[Is_EU_Member]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].ExternalColumns[Is_EU_Member]"
+                      length="50"
+                      lineageId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].Columns[Is_EU_Member]"
+                      name="Is_EU_Member"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].Columns[Continent]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].ExternalColumns[Continent]"
+                      length="50"
+                      lineageId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].Columns[Continent]"
+                      name="Continent"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].ExternalColumns[Country_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Country_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].ExternalColumns[Country_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Country_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].ExternalColumns[Country_ISO_Code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Country_ISO_Code" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].ExternalColumns[Is_EU_Member]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Is_EU_Member" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].ExternalColumns[Continent]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Continent" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim Country Task\Dim Country SQL"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Dim Country SQL"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimCountry]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim Country Task\Dim Country SQL.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BHAVANS-BOOK-36\SQLEXPRESS.TradeDataWarehouse]"
+                  connectionManagerRefId="Package.ConnectionManagers[BHAVANS-BOOK-36\SQLEXPRESS.TradeDataWarehouse]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dim Country Task\Dim Country SQL.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dim Country Task\Dim Country SQL.Inputs[OLE DB Destination Input].Columns[Continent]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Continent"
+                      externalMetadataColumnId="Package\Dim Country Task\Dim Country SQL.Inputs[OLE DB Destination Input].ExternalColumns[Continent]"
+                      lineageId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].Columns[Continent]" />
+                    <inputColumn
+                      refId="Package\Dim Country Task\Dim Country SQL.Inputs[OLE DB Destination Input].Columns[Country_ID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Country_ID"
+                      externalMetadataColumnId="Package\Dim Country Task\Dim Country SQL.Inputs[OLE DB Destination Input].ExternalColumns[CountryKey]"
+                      lineageId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].Columns[Country_ID]" />
+                    <inputColumn
+                      refId="Package\Dim Country Task\Dim Country SQL.Inputs[OLE DB Destination Input].Columns[Country_ISO_Code]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Country_ISO_Code"
+                      externalMetadataColumnId="Package\Dim Country Task\Dim Country SQL.Inputs[OLE DB Destination Input].ExternalColumns[CountryISO_Code]"
+                      lineageId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].Columns[Country_ISO_Code]" />
+                    <inputColumn
+                      refId="Package\Dim Country Task\Dim Country SQL.Inputs[OLE DB Destination Input].Columns[Country_Name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Country_Name"
+                      externalMetadataColumnId="Package\Dim Country Task\Dim Country SQL.Inputs[OLE DB Destination Input].ExternalColumns[CountryName]"
+                      lineageId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].Columns[Country_Name]" />
+                    <inputColumn
+                      refId="Package\Dim Country Task\Dim Country SQL.Inputs[OLE DB Destination Input].Columns[Is_EU_Member]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Is_EU_Member"
+                      externalMetadataColumnId="Package\Dim Country Task\Dim Country SQL.Inputs[OLE DB Destination Input].ExternalColumns[IsEUMember]"
+                      lineageId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output].Columns[Is_EU_Member]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim Country Task\Dim Country SQL.Inputs[OLE DB Destination Input].ExternalColumns[CountryKey]"
+                      dataType="i4"
+                      name="CountryKey" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Country Task\Dim Country SQL.Inputs[OLE DB Destination Input].ExternalColumns[Continent]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Continent" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Country Task\Dim Country SQL.Inputs[OLE DB Destination Input].ExternalColumns[CountryISO_Code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CountryISO_Code" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Country Task\Dim Country SQL.Inputs[OLE DB Destination Input].ExternalColumns[CountryName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CountryName" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Country Task\Dim Country SQL.Inputs[OLE DB Destination Input].ExternalColumns[IsEUMember]"
+                      dataType="bool"
+                      name="IsEUMember" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim Country Task\Dim Country SQL.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Dim Country Task\Dim Country SQL.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim Country Task\Dim Country SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim Country Task\Dim Country SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim Country Task\Dim Country SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim Country Task\Dim Country SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Dim Country Task.Paths[Flat File Source Output]"
+              endId="Package\Dim Country Task\Dim Country SQL.Inputs[OLE DB Destination Input]"
+              name="Flat File Source Output"
+              startId="Package\Dim Country Task\Dim Country.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Dim Date Task"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{68EA9CA4-9C5D-465B-B887-0726EC9BBA43}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Dim Date Task"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Dim Date Task\Dim Date CSV"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="16393"
+              name="Dim Date CSV"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim Date Task\Dim Date CSV.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DimDate]"
+                  connectionManagerRefId="Package.ConnectionManagers[DimDate]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].Columns[Date_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].ExternalColumns[Date_ID]"
+                      length="50"
+                      lineageId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].Columns[Date_ID]"
+                      name="Date_ID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].Columns[Date_Month]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].ExternalColumns[Date_Month]"
+                      length="50"
+                      lineageId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].Columns[Date_Month]"
+                      name="Date_Month"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].Columns[Date_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].ExternalColumns[Date_Year]"
+                      length="50"
+                      lineageId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].Columns[Date_Year]"
+                      name="Date_Year"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].Columns[Date_Quarter]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].ExternalColumns[Date_Quarter]"
+                      length="50"
+                      lineageId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].Columns[Date_Quarter]"
+                      name="Date_Quarter"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].Columns[IS_Current_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].ExternalColumns[IS_Current_Year]"
+                      length="50"
+                      lineageId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].Columns[IS_Current_Year]"
+                      name="IS_Current_Year"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].ExternalColumns[Date_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Date_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].ExternalColumns[Date_Month]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Date_Month" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].ExternalColumns[Date_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Date_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].ExternalColumns[Date_Quarter]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Date_Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].ExternalColumns[IS_Current_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="IS_Current_Year" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim Date Task\Dim Date SQL"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Dim Date SQL"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimDate]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim Date Task\Dim Date SQL.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BHAVANS-BOOK-36\SQLEXPRESS.TradeDataWarehouse]"
+                  connectionManagerRefId="Package.ConnectionManagers[BHAVANS-BOOK-36\SQLEXPRESS.TradeDataWarehouse]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dim Date Task\Dim Date SQL.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dim Date Task\Dim Date SQL.Inputs[OLE DB Destination Input].Columns[Date_ID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Date_ID"
+                      externalMetadataColumnId="Package\Dim Date Task\Dim Date SQL.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      lineageId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].Columns[Date_ID]" />
+                    <inputColumn
+                      refId="Package\Dim Date Task\Dim Date SQL.Inputs[OLE DB Destination Input].Columns[Date_Year]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Date_Year"
+                      externalMetadataColumnId="Package\Dim Date Task\Dim Date SQL.Inputs[OLE DB Destination Input].ExternalColumns[DateYear]"
+                      lineageId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].Columns[Date_Year]" />
+                    <inputColumn
+                      refId="Package\Dim Date Task\Dim Date SQL.Inputs[OLE DB Destination Input].Columns[Date_Quarter]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Date_Quarter"
+                      externalMetadataColumnId="Package\Dim Date Task\Dim Date SQL.Inputs[OLE DB Destination Input].ExternalColumns[DateQuarter]"
+                      lineageId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].Columns[Date_Quarter]" />
+                    <inputColumn
+                      refId="Package\Dim Date Task\Dim Date SQL.Inputs[OLE DB Destination Input].Columns[Date_Month]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Date_Month"
+                      externalMetadataColumnId="Package\Dim Date Task\Dim Date SQL.Inputs[OLE DB Destination Input].ExternalColumns[DateMonth]"
+                      lineageId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].Columns[Date_Month]" />
+                    <inputColumn
+                      refId="Package\Dim Date Task\Dim Date SQL.Inputs[OLE DB Destination Input].Columns[IS_Current_Year]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="IS_Current_Year"
+                      externalMetadataColumnId="Package\Dim Date Task\Dim Date SQL.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrentYear]"
+                      lineageId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output].Columns[IS_Current_Year]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim Date Task\Dim Date SQL.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Date Task\Dim Date SQL.Inputs[OLE DB Destination Input].ExternalColumns[DateYear]"
+                      dataType="i4"
+                      name="DateYear" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Date Task\Dim Date SQL.Inputs[OLE DB Destination Input].ExternalColumns[DateQuarter]"
+                      dataType="i4"
+                      name="DateQuarter" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Date Task\Dim Date SQL.Inputs[OLE DB Destination Input].ExternalColumns[DateMonth]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DateMonth" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Date Task\Dim Date SQL.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrentYear]"
+                      dataType="bool"
+                      name="IsCurrentYear" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim Date Task\Dim Date SQL.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Dim Date Task\Dim Date SQL.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim Date Task\Dim Date SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim Date Task\Dim Date SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim Date Task\Dim Date SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim Date Task\Dim Date SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Dim Date Task.Paths[Flat File Source Output]"
+              endId="Package\Dim Date Task\Dim Date SQL.Inputs[OLE DB Destination Input]"
+              name="Flat File Source Output"
+              startId="Package\Dim Date Task\Dim Date CSV.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Dim Trade Group Task"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{2a762a48-515a-4911-9463-edc9735d44d4}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Dim Trade Group Task"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Dim Trade Group Task\Dim Trade Group CSV"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="16393"
+              name="Dim Trade Group CSV"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim Trade Group Task\Dim Trade Group CSV.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Dim Trade Group]"
+                  connectionManagerRefId="Package.ConnectionManagers[Dim Trade Group]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].Columns[Trade_Group_Id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Group_Id]"
+                      length="50"
+                      lineageId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].Columns[Trade_Group_Id]"
+                      name="Trade_Group_Id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].Columns[Trade_Group_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Group_Name]"
+                      length="50"
+                      lineageId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].Columns[Trade_Group_Name]"
+                      name="Trade_Group_Name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].Columns[Trade_Group_Description]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Group_Description]"
+                      length="50"
+                      lineageId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].Columns[Trade_Group_Description]"
+                      name="Trade_Group_Description"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].Columns[Trade_Group_Category]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Group_Category]"
+                      length="50"
+                      lineageId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].Columns[Trade_Group_Category]"
+                      name="Trade_Group_Category"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].Columns[IS_EU_Related_Group]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].ExternalColumns[IS_EU_Related_Group]"
+                      length="50"
+                      lineageId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].Columns[IS_EU_Related_Group]"
+                      name="IS_EU_Related_Group"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Group_Id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Trade_Group_Id" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Group_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Trade_Group_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Group_Description]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Trade_Group_Description" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Group_Category]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Trade_Group_Category" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].ExternalColumns[IS_EU_Related_Group]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="IS_EU_Related_Group" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim Trade Group Task\Dim Trade Group SQL"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Dim Trade Group SQL"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimTradeGroup]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim Trade Group Task\Dim Trade Group SQL.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BHAVANS-BOOK-36\SQLEXPRESS.TradeDataWarehouse]"
+                  connectionManagerRefId="Package.ConnectionManagers[BHAVANS-BOOK-36\SQLEXPRESS.TradeDataWarehouse]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dim Trade Group Task\Dim Trade Group SQL.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group SQL.Inputs[OLE DB Destination Input].Columns[Trade_Group_Id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Trade_Group_Id"
+                      externalMetadataColumnId="Package\Dim Trade Group Task\Dim Trade Group SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeGroupKey]"
+                      lineageId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].Columns[Trade_Group_Id]" />
+                    <inputColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group SQL.Inputs[OLE DB Destination Input].Columns[IS_EU_Related_Group]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="IS_EU_Related_Group"
+                      externalMetadataColumnId="Package\Dim Trade Group Task\Dim Trade Group SQL.Inputs[OLE DB Destination Input].ExternalColumns[IsEURelatedGroup]"
+                      lineageId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].Columns[IS_EU_Related_Group]" />
+                    <inputColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group SQL.Inputs[OLE DB Destination Input].Columns[Trade_Group_Category]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Trade_Group_Category"
+                      externalMetadataColumnId="Package\Dim Trade Group Task\Dim Trade Group SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeGroupCategory]"
+                      lineageId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].Columns[Trade_Group_Category]" />
+                    <inputColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group SQL.Inputs[OLE DB Destination Input].Columns[Trade_Group_Description]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Trade_Group_Description"
+                      externalMetadataColumnId="Package\Dim Trade Group Task\Dim Trade Group SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeGroupDescription]"
+                      lineageId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].Columns[Trade_Group_Description]" />
+                    <inputColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group SQL.Inputs[OLE DB Destination Input].Columns[Trade_Group_Name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Trade_Group_Name"
+                      externalMetadataColumnId="Package\Dim Trade Group Task\Dim Trade Group SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeGroupName]"
+                      lineageId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output].Columns[Trade_Group_Name]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeGroupKey]"
+                      dataType="i4"
+                      name="TradeGroupKey" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group SQL.Inputs[OLE DB Destination Input].ExternalColumns[IsEURelatedGroup]"
+                      dataType="bool"
+                      name="IsEURelatedGroup" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeGroupCategory]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="TradeGroupCategory" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeGroupDescription]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="TradeGroupDescription" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeGroupName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="TradeGroupName" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim Trade Group Task\Dim Trade Group SQL.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Dim Trade Group Task\Dim Trade Group SQL.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim Trade Group Task\Dim Trade Group SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim Trade Group Task\Dim Trade Group SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim Trade Group Task\Dim Trade Group SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Dim Trade Group Task.Paths[Flat File Source Output]"
+              endId="Package\Dim Trade Group Task\Dim Trade Group SQL.Inputs[OLE DB Destination Input]"
+              name="Flat File Source Output"
+              startId="Package\Dim Trade Group Task\Dim Trade Group CSV.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Dim Trade Type Task"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{cc19451b-e609-40c8-a685-0ad8aa90f329}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Dim Trade Type Task"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Dim Trade Type Task\Dim Trade Type CSV"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="16393"
+              name="Dim Trade Type CSV"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim Trade Type Task\Dim Trade Type CSV.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Dim Trade Type]"
+                  connectionManagerRefId="Package.ConnectionManagers[Dim Trade Type]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].Columns[Trade_Type_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Type_ID]"
+                      length="50"
+                      lineageId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].Columns[Trade_Type_ID]"
+                      name="Trade_Type_ID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].Columns[Trade_Type_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Type_Name]"
+                      length="50"
+                      lineageId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].Columns[Trade_Type_Name]"
+                      name="Trade_Type_Name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].Columns[Trade_Direction]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Direction]"
+                      length="50"
+                      lineageId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].Columns[Trade_Direction]"
+                      name="Trade_Direction"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].Columns[Trade_Activity_Role]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Activity_Role]"
+                      length="50"
+                      lineageId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].Columns[Trade_Activity_Role]"
+                      name="Trade_Activity_Role"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].Columns[Domestic_Inventory_Impact]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].ExternalColumns[Domestic_Inventory_Impact]"
+                      length="50"
+                      lineageId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].Columns[Domestic_Inventory_Impact]"
+                      name="Domestic_Inventory_Impact"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Type_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Trade_Type_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Type_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Trade_Type_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Direction]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Trade_Direction" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Activity_Role]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Trade_Activity_Role" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].ExternalColumns[Domestic_Inventory_Impact]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Domestic_Inventory_Impact" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim Trade Type Task\Dim Trade Type SQL"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Dim Trade Type SQL"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimTradeType]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim Trade Type Task\Dim Trade Type SQL.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BHAVANS-BOOK-36\SQLEXPRESS.TradeDataWarehouse]"
+                  connectionManagerRefId="Package.ConnectionManagers[BHAVANS-BOOK-36\SQLEXPRESS.TradeDataWarehouse]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dim Trade Type Task\Dim Trade Type SQL.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type SQL.Inputs[OLE DB Destination Input].Columns[Trade_Type_ID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Trade_Type_ID"
+                      externalMetadataColumnId="Package\Dim Trade Type Task\Dim Trade Type SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeTypeKey]"
+                      lineageId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].Columns[Trade_Type_ID]" />
+                    <inputColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type SQL.Inputs[OLE DB Destination Input].Columns[Domestic_Inventory_Impact]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Domestic_Inventory_Impact"
+                      externalMetadataColumnId="Package\Dim Trade Type Task\Dim Trade Type SQL.Inputs[OLE DB Destination Input].ExternalColumns[DomesticInventoryImpact]"
+                      lineageId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].Columns[Domestic_Inventory_Impact]" />
+                    <inputColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type SQL.Inputs[OLE DB Destination Input].Columns[Trade_Activity_Role]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Trade_Activity_Role"
+                      externalMetadataColumnId="Package\Dim Trade Type Task\Dim Trade Type SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeActivityRole]"
+                      lineageId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].Columns[Trade_Activity_Role]" />
+                    <inputColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type SQL.Inputs[OLE DB Destination Input].Columns[Trade_Direction]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Trade_Direction"
+                      externalMetadataColumnId="Package\Dim Trade Type Task\Dim Trade Type SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeDirection]"
+                      lineageId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].Columns[Trade_Direction]" />
+                    <inputColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type SQL.Inputs[OLE DB Destination Input].Columns[Trade_Type_Name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Trade_Type_Name"
+                      externalMetadataColumnId="Package\Dim Trade Type Task\Dim Trade Type SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeTypeName]"
+                      lineageId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output].Columns[Trade_Type_Name]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeTypeKey]"
+                      dataType="i4"
+                      name="TradeTypeKey" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type SQL.Inputs[OLE DB Destination Input].ExternalColumns[DomesticInventoryImpact]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DomesticInventoryImpact" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeActivityRole]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TradeActivityRole" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeDirection]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TradeDirection" />
+                    <externalMetadataColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeTypeName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="TradeTypeName" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim Trade Type Task\Dim Trade Type SQL.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Dim Trade Type Task\Dim Trade Type SQL.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim Trade Type Task\Dim Trade Type SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim Trade Type Task\Dim Trade Type SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim Trade Type Task\Dim Trade Type SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Dim Trade Type Task.Paths[Flat File Source Output]"
+              endId="Package\Dim Trade Type Task\Dim Trade Type SQL.Inputs[OLE DB Destination Input]"
+              name="Flat File Source Output"
+              startId="Package\Dim Trade Type Task\Dim Trade Type CSV.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Fact Trade Value Task"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{7203454e-c136-4233-b2a1-fd0fb3d1bbc9}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Fact Trade Value Task"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Fact Trade Value Task\Fact Trade CSV"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="16393"
+              name="Fact Trade CSV"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Fact Trade Value Task\Fact Trade CSV.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Fact Trade]"
+                  connectionManagerRefId="Package.ConnectionManagers[Fact Trade]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].Columns[Trade_Type_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Type_ID]"
+                      length="50"
+                      lineageId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].Columns[Trade_Type_ID]"
+                      name="Trade_Type_ID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].Columns[Country_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].ExternalColumns[Country_ID]"
+                      length="50"
+                      lineageId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].Columns[Country_ID]"
+                      name="Country_ID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].Columns[Trade_Group_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Group_ID]"
+                      length="50"
+                      lineageId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].Columns[Trade_Group_ID]"
+                      name="Trade_Group_ID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].Columns[Date_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].ExternalColumns[Date_ID]"
+                      length="50"
+                      lineageId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].Columns[Date_ID]"
+                      name="Date_ID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].Columns[Trade_Value]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Value]"
+                      length="50"
+                      lineageId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].Columns[Trade_Value]"
+                      name="Trade_Value"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Type_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Trade_Type_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].ExternalColumns[Country_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Country_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Group_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Trade_Group_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].ExternalColumns[Date_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Date_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].ExternalColumns[Trade_Value]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Trade_Value" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Fact Trade Value Task\Fact Trade SQL"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Fact Trade SQL"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[FactTable]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Fact Trade Value Task\Fact Trade SQL.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BHAVANS-BOOK-36\SQLEXPRESS.TradeDataWarehouse]"
+                  connectionManagerRefId="Package.ConnectionManagers[BHAVANS-BOOK-36\SQLEXPRESS.TradeDataWarehouse]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Fact Trade Value Task\Fact Trade SQL.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade SQL.Inputs[OLE DB Destination Input].Columns[Country_ID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Country_ID"
+                      externalMetadataColumnId="Package\Fact Trade Value Task\Fact Trade SQL.Inputs[OLE DB Destination Input].ExternalColumns[CountryKey]"
+                      lineageId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].Columns[Country_ID]" />
+                    <inputColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade SQL.Inputs[OLE DB Destination Input].Columns[Date_ID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Date_ID"
+                      externalMetadataColumnId="Package\Fact Trade Value Task\Fact Trade SQL.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      lineageId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].Columns[Date_ID]" />
+                    <inputColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade SQL.Inputs[OLE DB Destination Input].Columns[Trade_Group_ID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Trade_Group_ID"
+                      externalMetadataColumnId="Package\Fact Trade Value Task\Fact Trade SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeGroupKey]"
+                      lineageId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].Columns[Trade_Group_ID]" />
+                    <inputColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade SQL.Inputs[OLE DB Destination Input].Columns[Trade_Type_ID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Trade_Type_ID"
+                      externalMetadataColumnId="Package\Fact Trade Value Task\Fact Trade SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeTypeKey]"
+                      lineageId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].Columns[Trade_Type_ID]" />
+                    <inputColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade SQL.Inputs[OLE DB Destination Input].Columns[Trade_Value]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Trade_Value"
+                      externalMetadataColumnId="Package\Fact Trade Value Task\Fact Trade SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeValue]"
+                      lineageId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output].Columns[Trade_Value]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade SQL.Inputs[OLE DB Destination Input].ExternalColumns[CountryKey]"
+                      dataType="i4"
+                      name="CountryKey" />
+                    <externalMetadataColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade SQL.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeGroupKey]"
+                      dataType="i4"
+                      name="TradeGroupKey" />
+                    <externalMetadataColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeTypeKey]"
+                      dataType="i4"
+                      name="TradeTypeKey" />
+                    <externalMetadataColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade SQL.Inputs[OLE DB Destination Input].ExternalColumns[TradeValue]"
+                      dataType="numeric"
+                      name="TradeValue"
+                      precision="18"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Fact Trade Value Task\Fact Trade SQL.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Fact Trade Value Task\Fact Trade SQL.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Fact Trade Value Task\Fact Trade SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Fact Trade Value Task\Fact Trade SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Fact Trade Value Task\Fact Trade SQL.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Fact Trade Value Task.Paths[Flat File Source Output]"
+              endId="Package\Fact Trade Value Task\Fact Trade SQL.Inputs[OLE DB Destination Input]"
+              name="Flat File Source Output"
+              startId="Package\Fact Trade Value Task\Fact Trade CSV.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{02F69A44-22F1-4E89-AE56-F96B5DD9AE14}"
+      DTS:From="Package\Dim Country Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Dim Date Task" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{A4B46923-0695-43F0-8C84-5DAC550BBE8B}"
+      DTS:From="Package\Dim Date Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Dim Trade Group Task" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{1FAED765-953E-416F-B663-FBB0FD6B198A}"
+      DTS:From="Package\Dim Trade Group Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Dim Trade Type Task" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{5FA61003-2745-4AFA-A58C-333506C8997D}"
+      DTS:From="Package\Dim Trade Type Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Fact Trade Value Task" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="161.6,41.6"
+          Id="Package\Dim Country Task"
+          TopLeft="71.6666627509729,40.7333330500788" />
+        <NodeLayout
+          Size="147.2,41.6"
+          Id="Package\Dim Date Task"
+          TopLeft="166.666657560402,110.066665901277" />
+        <NodeLayout
+          Size="184,41.6"
+          Id="Package\Dim Trade Group Task"
+          TopLeft="278.333318125871,180.266665413115" />
+        <NodeLayout
+          Size="178.4,41.6"
+          Id="Package\Dim Trade Type Task"
+          TopLeft="391.666645266944,240.066664997273" />
+        <NodeLayout
+          Size="183.2,41.6"
+          Id="Package\Fact Trade Value Task"
+          TopLeft="505.83330569582,310.466665214234" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="152.466662750973,82.3333330500788">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="87.799994809429,27.7333328511979"
+              Start="0,0"
+              End="87.799994809429,20.2333328511979">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9.86666642559897" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9.86666642559897"
+                    Point2="0,13.866666425599"
+                    Point3="4,13.866666425599" />
+                  <mssgle:LineSegment
+                    End="83.799994809429,13.866666425599" />
+                  <mssgle:CubicBezierSegment
+                    Point1="83.799994809429,13.866666425599"
+                    Point2="87.799994809429,13.866666425599"
+                    Point3="87.799994809429,17.866666425599" />
+                  <mssgle:LineSegment
+                    End="87.799994809429,20.2333328511979" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="240.266657560402,151.666665901277">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="130.066660565469,28.599999511838"
+              Start="0,0"
+              End="130.066660565469,21.099999511838">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.299999755919" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.299999755919"
+                    Point2="0,14.299999755919"
+                    Point3="4,14.299999755919" />
+                  <mssgle:LineSegment
+                    End="126.066660565469,14.299999755919" />
+                  <mssgle:CubicBezierSegment
+                    Point1="126.066660565469,14.299999755919"
+                    Point2="130.066660565469,14.299999755919"
+                    Point3="130.066660565469,18.299999755919" />
+                  <mssgle:LineSegment
+                    End="130.066660565469,21.099999511838" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="462.333318125871,201.066665413115">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="18.533327141073,38.999999584158"
+              Start="0,0"
+              End="18.533327141073,31.499999584158">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="14.533327141073,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="14.533327141073,0"
+                    Point2="18.533327141073,0"
+                    Point3="18.533327141073,4" />
+                  <mssgle:LineSegment
+                    End="18.533327141073,31.499999584158" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="480.866645266944,281.666664997273">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="116.566660428876,28.800000216961"
+              Start="0,0"
+              End="116.566660428876,21.300000216961">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.4000001084805" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.4000001084805"
+                    Point2="0,14.4000001084805"
+                    Point3="4,14.4000001084805" />
+                  <mssgle:LineSegment
+                    End="112.566660428876,14.4000001084805" />
+                  <mssgle:CubicBezierSegment
+                    Point1="112.566660428876,14.4000001084805"
+                    Point2="116.566660428876,14.4000001084805"
+                    Point3="116.566660428876,18.4000001084805" />
+                  <mssgle:LineSegment
+                    End="116.566660428876,21.300000216961" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Dim Country Task">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="136,41.6"
+          Id="Package\Dim Country Task\Dim Country"
+          TopLeft="128.333326321509,95.4666662086381" />
+        <NodeLayout
+          Size="160,41.6"
+          Id="Package\Dim Country Task\Dim Country SQL"
+          TopLeft="430.833309793639,212.333331856794" />
+        <EdgeLayout
+          Id="Package\Dim Country Task.Paths[Flat File Source Output]"
+          TopLeft="196.333326321509,137.066666208638">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="314.49998347213,75.2666656481558"
+              Start="0,0"
+              End="314.49998347213,67.7666656481558">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.6333328240779" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33.6333328240779"
+                    Point2="0,37.6333328240779"
+                    Point3="4,37.6333328240779" />
+                  <mssgle:LineSegment
+                    End="310.49998347213,37.6333328240779" />
+                  <mssgle:CubicBezierSegment
+                    Point1="310.49998347213,37.6333328240779"
+                    Point2="314.49998347213,37.6333328240779"
+                    Point3="314.49998347213,41.6333328240779" />
+                  <mssgle:LineSegment
+                    End="314.49998347213,67.7666656481558" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <TaskHost
+    design-time-name="Package\Dim Date Task">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="145.6,41.6"
+          Id="Package\Dim Date Task\Dim Date CSV"
+          TopLeft="190.999997153878,102.99999846518" />
+        <NodeLayout
+          Size="145.6,41.6"
+          Id="Package\Dim Date Task\Dim Date SQL"
+          TopLeft="529.999992102385,217.999996751547" />
+        <EdgeLayout
+          Id="Package\Dim Date Task.Paths[Flat File Source Output]"
+          TopLeft="263.799997153878,144.59999846518">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="338.999994948507,73.3999982863669"
+              Start="0,0"
+              End="338.999994948507,65.8999982863669">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.6999991431835" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.6999991431835"
+                    Point2="0,36.6999991431835"
+                    Point3="4,36.6999991431835" />
+                  <mssgle:LineSegment
+                    End="334.999994948507,36.6999991431835" />
+                  <mssgle:CubicBezierSegment
+                    Point1="334.999994948507,36.6999991431835"
+                    Point2="338.999994948507,36.6999991431835"
+                    Point3="338.999994948507,40.6999991431835" />
+                  <mssgle:LineSegment
+                    End="338.999994948507,65.8999982863669" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <TaskHost
+    design-time-name="Package\Dim Trade Group Task">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="182.4,41.6"
+          Id="Package\Dim Trade Group Task\Dim Trade Group CSV"
+          TopLeft="190.999997153878,102.99999846518" />
+        <NodeLayout
+          Size="182.4,41.6"
+          Id="Package\Dim Trade Group Task\Dim Trade Group SQL"
+          TopLeft="475.999992907047,180.99999730289" />
+        <EdgeLayout
+          Id="Package\Dim Trade Group Task.Paths[Flat File Source Output]"
+          TopLeft="282.199997153878,144.59999846518">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="284.999995753169,36.3999988377099"
+              Start="0,0"
+              End="284.999995753169,28.8999988377099">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.1999994188549" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.1999994188549"
+                    Point2="0,18.1999994188549"
+                    Point3="4,18.1999994188549" />
+                  <mssgle:LineSegment
+                    End="280.999995753169,18.1999994188549" />
+                  <mssgle:CubicBezierSegment
+                    Point1="280.999995753169,18.1999994188549"
+                    Point2="284.999995753169,18.1999994188549"
+                    Point3="284.999995753169,22.1999994188549" />
+                  <mssgle:LineSegment
+                    End="284.999995753169,28.8999988377099" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <TaskHost
+    design-time-name="Package\Dim Trade Type Task">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="176.8,41.6"
+          Id="Package\Dim Trade Type Task\Dim Trade Type CSV"
+          TopLeft="190.999997153878,102.99999846518" />
+        <NodeLayout
+          Size="176,41.6"
+          Id="Package\Dim Trade Type Task\Dim Trade Type SQL"
+          TopLeft="406.999993935228,253.999996215105" />
+        <EdgeLayout
+          Id="Package\Dim Trade Type Task.Paths[Flat File Source Output]"
+          TopLeft="279.399997153878,144.59999846518">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="215.599996781349,109.399997749925"
+              Start="0,0"
+              End="215.599996781349,101.899997749925">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.6999988749625" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,50.6999988749625"
+                    Point2="0,54.6999988749625"
+                    Point3="4,54.6999988749625" />
+                  <mssgle:LineSegment
+                    End="211.599996781349,54.6999988749625" />
+                  <mssgle:CubicBezierSegment
+                    Point1="211.599996781349,54.6999988749625"
+                    Point2="215.599996781349,54.6999988749625"
+                    Point3="215.599996781349,58.6999988749625" />
+                  <mssgle:LineSegment
+                    End="215.599996781349,101.899997749925" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <TaskHost
+    design-time-name="Package\Fact Trade Value Task">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Fact Trade Value Task\Fact Trade CSV"
+          TopLeft="190.999997153878,102.99999846518" />
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\Fact Trade Value Task\Fact Trade SQL"
+          TopLeft="337.999994963408,233.999996513128" />
+        <EdgeLayout
+          Id="Package\Fact Trade Value Task.Paths[Flat File Source Output]"
+          TopLeft="267.399997153878,144.59999846518">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="146.59999780953,89.3999980479483"
+              Start="0,0"
+              End="146.59999780953,81.8999980479483">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.6999990239742" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,40.6999990239742"
+                    Point2="0,44.6999990239742"
+                    Point3="4,44.6999990239742" />
+                  <mssgle:LineSegment
+                    End="142.59999780953,44.6999990239742" />
+                  <mssgle:CubicBezierSegment
+                    Point1="142.59999780953,44.6999990239742"
+                    Point2="146.59999780953,44.6999990239742"
+                    Point3="146.59999780953,48.6999990239742" />
+                  <mssgle:LineSegment
+                    End="146.59999780953,81.8999980479483" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dim Country Task\Dim Country SQL">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dim Date Task\Dim Date SQL">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dim Trade Group Task\Dim Trade Group SQL">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dim Trade Type Task\Dim Trade Type SQL">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Fact Trade Value Task\Fact Trade SQL">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
